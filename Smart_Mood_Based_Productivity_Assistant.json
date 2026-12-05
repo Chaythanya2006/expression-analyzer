@@ -1,0 +1,357 @@
+{
+  "name": "Smart Mood-Based Productivity Assistant",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-001",
+      "name": "When clicking Execute Workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "mood-field-001",
+              "name": "mood",
+              "value": "happy",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "edit-mood-001",
+      "name": "Set Mood Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.mood }}",
+                    "rightValue": "happy",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "condition-happy"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Happy"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.mood }}",
+                    "rightValue": "stressed",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "condition-stressed"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Stressed"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.mood }}",
+                    "rightValue": "tired",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "condition-tired"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tired"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.mood }}",
+                    "rightValue": "motivated",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "condition-motivated"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Motivated"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "switch-mood-001",
+      "name": "Route by Mood",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rec-0",
+              "name": "recommendation",
+              "value": "Use your positive energy",
+              "type": "string"
+            },
+            {
+              "id": "mot-0",
+              "name": "motivation",
+              "value": "Happiness is the fuel for success!",
+              "type": "string"
+            },
+            {
+              "id": "task-0",
+              "name": "task",
+              "value": "Complete your most important task",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "output-node-0",
+      "name": "Happy Recommendation",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        900,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rec-1",
+              "name": "recommendation",
+              "value": "Take a 10-minute relaxation break",
+              "type": "string"
+            },
+            {
+              "id": "mot-1",
+              "name": "motivation",
+              "value": "One step at a time. You can do this.",
+              "type": "string"
+            },
+            {
+              "id": "task-1",
+              "name": "task",
+              "value": "Complete one small task",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "output-node-1",
+      "name": "Stress Relief Recommendation",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        900,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rec-2",
+              "name": "recommendation",
+              "value": "Take a short rest",
+              "type": "string"
+            },
+            {
+              "id": "mot-2",
+              "name": "motivation",
+              "value": "Rest is also part of productivity.",
+              "type": "string"
+            },
+            {
+              "id": "task-2",
+              "name": "task",
+              "value": "Organize your study materials",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "output-node-2",
+      "name": "Tired Recommendation",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        900,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rec-3",
+              "name": "recommendation",
+              "value": "Start your biggest challenge",
+              "type": "string"
+            },
+            {
+              "id": "mot-3",
+              "name": "motivation",
+              "value": "Your dedication creates your future!",
+              "type": "string"
+            },
+            {
+              "id": "task-3",
+              "name": "task",
+              "value": "Study or work for 30 minutes",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "output-node-3",
+      "name": "Motivated Recommendation",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        900,
+        540
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking Execute Workflow": {
+      "main": [
+        [
+          {
+            "node": "Set Mood Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Mood Input": {
+      "main": [
+        [
+          {
+            "node": "Route by Mood",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Mood": {
+      "main": [
+        [
+          {
+            "node": "Happy Recommendation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stress Relief Recommendation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tired Recommendation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Motivated Recommendation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "initial-version",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
